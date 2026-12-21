@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.yandex.practicum.mymarket.dto.ItemDto;
 import ru.yandex.practicum.mymarket.dto.ItemsPageDto;
-import ru.yandex.practicum.mymarket.model.CartAction;
-import ru.yandex.practicum.mymarket.model.SortType;
+import ru.yandex.practicum.mymarket.enam.CartAction;
+import ru.yandex.practicum.mymarket.enam.SortType;
 import ru.yandex.practicum.mymarket.service.CartService;
 import ru.yandex.practicum.mymarket.service.ItemService;
 

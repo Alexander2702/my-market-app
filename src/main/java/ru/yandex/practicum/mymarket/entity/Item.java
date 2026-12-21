@@ -1,10 +1,11 @@
-package ru.yandex.practicum.mymarket.model;
+package ru.yandex.practicum.mymarket.entity;
 
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.relational.core.mapping.Table;
 
 /**
  * Сущность товара в таблице items.
@@ -12,7 +13,8 @@ import org.springframework.data.relational.core.mapping.Table;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table("ITEMS")
+@Table
+@Builder
 public class Item {
 
     @Id

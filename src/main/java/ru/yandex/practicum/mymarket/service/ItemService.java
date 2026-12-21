@@ -2,7 +2,7 @@ package ru.yandex.practicum.mymarket.service;
 
 import ru.yandex.practicum.mymarket.dto.ItemDto;
 import ru.yandex.practicum.mymarket.dto.ItemsPageDto;
-import ru.yandex.practicum.mymarket.model.SortType;
+import ru.yandex.practicum.mymarket.enam.SortType;
 
 /**
  * Контракт сервиса для работы с каталогом товаров и витриной.

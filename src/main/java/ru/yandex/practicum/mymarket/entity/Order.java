@@ -1,10 +1,10 @@
-package ru.yandex.practicum.mymarket.model;
+package ru.yandex.practicum.mymarket.entity;
 
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.relational.core.mapping.Table;
 
 /**
  * Сущность заказа в таблице orders.
@@ -12,7 +12,7 @@ import org.springframework.data.relational.core.mapping.Table;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table("ORDERS")
+@Table
 public class Order {
 
     @Id

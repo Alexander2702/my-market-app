@@ -6,7 +6,8 @@ import ru.yandex.practicum.mymarket.dto.OrderDto;
 import java.util.List;
 
 @Service
-public class OrderServiceImpl implements OrderService{
+public class OrderServiceImpl implements OrderService {
+
     @Override
     public long createOrderFromCart() {
         return 0;

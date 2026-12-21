@@ -1,11 +1,7 @@
 package ru.yandex.practicum.mymarket.entity;
 
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.*;
+import lombok.*;
 
 
 @Data
@@ -13,8 +9,17 @@ import org.springframework.data.annotation.Id;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table
+@Entity
+@Getter
+@Setter
 public class CartItem {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long itemId;
+    @Column(nullable = false)
     private Integer count;
+    @OneToOne(fetch = FetchType.LAZY)
+    @MapsId
+    @JoinColumn(name = "item_id")
+    private Item item;
 }

@@ -1,11 +1,7 @@
 package ru.yandex.practicum.mymarket.entity;
 
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.*;
+import lombok.*;
 
 /**
  * Сущность товара в таблице items.
@@ -13,14 +9,22 @@ import org.springframework.data.annotation.Id;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table
 @Builder
+@Entity
+@Getter
+@Setter
+@Table(name = "items")
 public class Item {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false)
     private String title;
+    @Column(length = 2000)
     private String description;
+    @Column(name = "img_path", nullable = false)
     private String imgPath;
+    @Column(nullable = false)
     private Long price;
 }

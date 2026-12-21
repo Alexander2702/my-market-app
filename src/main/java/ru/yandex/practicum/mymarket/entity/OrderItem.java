@@ -1,10 +1,8 @@
 package ru.yandex.practicum.mymarket.entity;
 
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.*;
+import lombok.*;
+
 
 /**
  * Сущность позиции заказа в таблице order_items.
@@ -12,14 +10,24 @@ import org.springframework.data.annotation.Id;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table
+@Table(name = "order_items")
+@Entity
+@Getter
+@Setter
 public class OrderItem {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long orderId;
+    @Column(nullable = false)
     private Long itemId;
+    @Column(length = 2000)
     private String title;
+    @Column(nullable = false)
     private Long price;
+    @Column(nullable = false)
     private Integer count;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_id", nullable = false)
+    private Order order;
 }

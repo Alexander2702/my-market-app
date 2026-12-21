@@ -43,7 +43,7 @@ public class ItemController {
         model.addAttribute("items", pageDto.itemsGrid());
         model.addAttribute("search", search);
         model.addAttribute("sort", sortType.name());
-        model.addAttribute("paging", pageSize);
+        model.addAttribute("paging", pageDto.paging());
         return "items";
     }
 

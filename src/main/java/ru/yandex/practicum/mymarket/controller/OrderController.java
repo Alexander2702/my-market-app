@@ -36,7 +36,7 @@ public class OrderController {
     @GetMapping("/orders/{id}")
     public String getOrder(
             @PathVariable("id") long id,
-            @RequestParam(value = "newOrder", defaultValue = "false") boolean newOrder,
+            @RequestParam(name = "newOrder", defaultValue = "false") boolean newOrder,
             Model model
     ) {
         OrderDto orderDto = orderService.getOrderById(id);

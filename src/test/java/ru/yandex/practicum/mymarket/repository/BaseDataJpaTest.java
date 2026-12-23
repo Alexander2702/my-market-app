@@ -6,5 +6,5 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
  * Базовый класс для интеграционных тестов репозиториев.
  */
 @DataJpaTest
-public class BaseDataJpaTest {
+public abstract class BaseDataJpaTest {
 }

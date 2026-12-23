@@ -14,6 +14,7 @@ import lombok.*;
 @Entity
 @Getter
 @Setter
+@Builder
 public class OrderItem {
 
     @Id

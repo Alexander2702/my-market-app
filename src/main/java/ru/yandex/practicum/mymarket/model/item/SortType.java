@@ -1,4 +1,4 @@
-package ru.yandex.practicum.mymarket.model;
+package ru.yandex.practicum.mymarket.model.item;
 
 /**
  * Способы сортировки товаров на витрине.

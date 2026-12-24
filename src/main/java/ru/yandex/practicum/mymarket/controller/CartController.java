@@ -41,15 +41,10 @@ public class CartController {
     @PostMapping
     public String updateCartItem(
             @RequestParam("id") long id,
-            @RequestParam("action") CartAction action,
-            Model model
+            @RequestParam("action") CartAction action
     ) {
         cartService.updateItemCount(id, action);
 
-        List<ItemDto> items = cartService.getCartItems();
-        long total = cartService.calculateTotal(items);
-        model.addAttribute("items", items);
-        model.addAttribute("total", total);
-        return "cart";
+        return "redirect:/cart/items";
     }
 }

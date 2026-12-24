@@ -30,18 +30,12 @@ public class CartControllerTest extends BaseWebMvcTest {
     }
 
     @Test
-    void postCartItems_shouldUpdateCountAndRenderCartTemplate() throws Exception {
-        List<ItemDto> updatedItems = List.of();
-        when(cartService.getCartItems()).thenReturn(updatedItems);
-        when(cartService.calculateTotal(updatedItems)).thenReturn(0L);
-
+    void postCartItems_shouldUpdateCountAndRedirectToCart() throws Exception {
         mockMvc.perform(post("/cart/items")
                         .param("id", "1")
                         .param("action", "DELETE"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("cart"))
-                .andExpect(model().attribute("items", updatedItems))
-                .andExpect(model().attribute("total", 0L));
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/cart/items"));
 
         verify(cartService).updateItemCount(1L, CartAction.DELETE);
     }

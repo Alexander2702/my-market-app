@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import ru.yandex.practicum.mymarket.dto.ItemsPageDto;
-import ru.yandex.practicum.mymarket.enam.SortType;
+import ru.yandex.practicum.mymarket.model.item.SortType;
 import ru.yandex.practicum.mymarket.entity.CartItem;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.server.ResponseStatusException;

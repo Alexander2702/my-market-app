@@ -10,7 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 import ru.yandex.practicum.mymarket.dto.ItemDto;
 import ru.yandex.practicum.mymarket.dto.ItemsPageDto;
 import ru.yandex.practicum.mymarket.dto.PagingDto;
-import ru.yandex.practicum.mymarket.enam.SortType;
+import ru.yandex.practicum.mymarket.model.item.SortType;
 import ru.yandex.practicum.mymarket.entity.CartItem;
 import ru.yandex.practicum.mymarket.entity.Item;
 import ru.yandex.practicum.mymarket.mapper.ItemMapper;

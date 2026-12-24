@@ -2,7 +2,7 @@ package ru.yandex.practicum.mymarket.controller;
 
 import org.junit.jupiter.api.Test;
 import ru.yandex.practicum.mymarket.dto.ItemDto;
-import ru.yandex.practicum.mymarket.enam.CartAction;
+import ru.yandex.practicum.mymarket.model.cart.CartAction;
 
 import java.util.List;
 

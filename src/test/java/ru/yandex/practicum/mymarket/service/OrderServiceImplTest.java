@@ -44,7 +44,8 @@ public class OrderServiceImplTest extends BaseServiceUnitTest{
                         && order.getItems().size() == 1
                         && order.getItems().getFirst().getTitle().equals("Мяч")
         ));
-        verify(cartRepository).deleteAll();
+
+        verify(cartRepository).deleteAllById(List.of(1L));
     }
 
     @Test

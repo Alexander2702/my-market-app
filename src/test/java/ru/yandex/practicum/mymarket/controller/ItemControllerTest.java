@@ -4,8 +4,8 @@ import org.junit.jupiter.api.Test;
 import ru.yandex.practicum.mymarket.dto.ItemDto;
 import ru.yandex.practicum.mymarket.dto.ItemsPageDto;
 import ru.yandex.practicum.mymarket.dto.PagingDto;
-import ru.yandex.practicum.mymarket.enam.CartAction;
-import ru.yandex.practicum.mymarket.enam.SortType;
+import ru.yandex.practicum.mymarket.model.cart.CartAction;
+import ru.yandex.practicum.mymarket.model.item.SortType;
 
 import java.util.List;
 
@@ -76,14 +76,10 @@ public class ItemControllerTest extends BaseWebMvcTest {
     }
 
     @Test
-    void postItemById_shouldUpdateCountAndRenderItemTemplate() throws Exception {
-        ItemDto updatedItem = createTestItemDto(1L, "Мяч", 2500L, 3);
-        when(itemService.getItemById(1L)).thenReturn(updatedItem);
-
+    void postItemById_shouldUpdateCountAndRedirectToItemCard() throws Exception {
         mockMvc.perform(post("/items/1").param("action", "PLUS"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("item"))
-                .andExpect(model().attribute("item", updatedItem));
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/items/1"));
 
         verify(cartService).updateItemCount(1L, CartAction.PLUS);
     }

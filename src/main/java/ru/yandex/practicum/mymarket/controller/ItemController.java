@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.yandex.practicum.mymarket.dto.ItemDto;
 import ru.yandex.practicum.mymarket.dto.ItemsPageDto;
-import ru.yandex.practicum.mymarket.enam.CartAction;
-import ru.yandex.practicum.mymarket.enam.SortType;
+import ru.yandex.practicum.mymarket.model.cart.CartAction;
+import ru.yandex.practicum.mymarket.model.item.SortType;
 import ru.yandex.practicum.mymarket.service.CartService;
 import ru.yandex.practicum.mymarket.service.ItemService;
 
@@ -90,13 +90,10 @@ public class ItemController {
     @PostMapping("/items/{id}")
     public String updateItemFromCard(
             @PathVariable("id") long id,
-            @RequestParam("action") CartAction action,
-            Model model
+            @RequestParam("action") CartAction action
     ) {
         cartService.updateItemCount(id, action);
 
-        ItemDto updatedItem = itemService.getItemById(id);
-        model.addAttribute("item", updatedItem);
-        return "item";
+        return "redirect:/items/" + id;
     }
 }

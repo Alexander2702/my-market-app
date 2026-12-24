@@ -1,4 +1,4 @@
-package ru.yandex.practicum.mymarket.enam;
+package ru.yandex.practicum.mymarket.model.cart;
 
 /**
  * Действия изменения количества товара в корзине.

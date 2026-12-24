@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import ru.yandex.practicum.mymarket.dto.ItemDto;
-import ru.yandex.practicum.mymarket.enam.CartAction;
+import ru.yandex.practicum.mymarket.model.cart.CartAction;
 import ru.yandex.practicum.mymarket.service.CartService;
 
 import java.util.List;

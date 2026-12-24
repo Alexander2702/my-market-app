@@ -64,7 +64,14 @@ public class OrderServiceImpl implements OrderService {
 
         // Каскадно сохраняем Order и все вложенные OrderItem одной операцией
         Order savedOrder = orderRepository.save(order);
-        cartRepository.deleteAll();
+
+        // Собираем ID только тех позиций, которые вошли в заказ
+        List<Long> purchasedItemIds = cartItems.stream()
+                .map(ItemDto::id)
+                .toList();
+
+        // Удаляем из корзины только оформленные позиции
+        cartRepository.deleteAllById(purchasedItemIds);
 
         return savedOrder.getId();
     }
